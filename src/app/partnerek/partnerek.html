@@ -1,0 +1,26 @@
+<!-- <p>{{partnerek|json}}</p> -->
+
+<div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+    @for(p of partnerek|search:searchSignal():"male"; track p.image ){
+        <div class="col">
+            <div class="card h-100">
+            <!-- <img [src]="p.image" class="card-img-top" [alt]="p.name"> -->
+
+            @if (p.gender=="female"){
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqryMO_3_1C245pdiAF0jRvXvogNsqIfUGDQ&s" class="card-img-top" [alt]="p.name">
+            }
+            @else{
+               <img src="https://cdn.vectorstock.com/i/1000v/01/38/young-man-profile-vector-14770138.jpg" class="card-img-top" [alt]="p.name">
+
+            }
+            <div class="card-body">
+                <h5 class="card-title">{{p.name}} ({{p.age}})</h5>
+                <p class="card-text">{{p.introductions}}</p>
+            </div>
+            <div class="card-footer">
+                <small class="text-body-secondary">Last updated 3 mins ago</small>
+            </div>
+            </div>
+        </div>
+    }
+</div>
